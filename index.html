@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Карточки + Модалка</title>
+    <script defer src="index.js"></script>
+    <link
+      href="https://cdn.jsdelivr.net/npm/tailwindcss@3.4.3/dist/tailwind.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="index.css" />
+  </head>
+  <body class="bg-gray-100 flex flex-col items-center p-6">
+    <!-- Карточки -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+      <div class="card max-w-sm rounded-2xl shadow-lg bg-white p-4">
+        <img
+          src="https://picsum.photos/300/200?random=1"
+          alt="Фото 1"
+          class="rounded-xl mb-4"
+        />
+        <h2 class="text-xl font-bold mb-2">Карточка 1</h2>
+        <p class="text-gray-600 mb-4">Описание первой карточки.</p>
+        <button
+          data-modal="modal1"
+          class="open-modal px-4 py-2 bg-blue-600 text-white rounded-xl hover:bg-blue-700 transition"
+        >
+          Подробнее
+        </button>
+      </div>
+
+      <div class="card max-w-sm rounded-2xl shadow-lg bg-white p-4">
+        <img
+          src="https://picsum.photos/300/200?random=2"
+          alt="Фото 2"
+          class="rounded-xl mb-4"
+        />
+        <h2 class="text-xl font-bold mb-2">Карточка 2</h2>
+        <p class="text-gray-600 mb-4">Описание второй карточки.</p>
+        <button
+          data-modal="modal2"
+          class="open-modal px-4 py-2 bg-blue-600 text-white rounded-xl hover:bg-blue-700 transition"
+        >
+          Подробнее
+        </button>
+      </div>
+    </div>
+
+    <!-- Инпут -->
+    <div class="flex gap-2 w-full max-w-md mb-6">
+      <input
+        id="userInput"
+        type="text"
+        placeholder="Введите текст..."
+        class="flex-1 border rounded-xl p-2 outline-none"
+      />
+      <button
+        id="addBtn"
+        class="px-4 py-2 bg-green-600 text-white rounded-xl hover:bg-green-700"
+      >
+        Добавить
+      </button>
+    </div>
+
+    <!-- Список -->
+    <ul id="messagesList" class="w-full max-w-md"></ul>
+
+    <!-- Модалка 1 -->
+    <div
+      id="modal1"
+      class="modal hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center"
+    >
+      <div class="bg-white rounded-2xl p-6 max-w-md w-full relative shadow-xl">
+        <button
+          class="close absolute top-2 right-2 text-gray-600 hover:text-black text-xl"
+        >
+          ✖
+        </button>
+        <h2 class="text-xl font-bold mb-2">Модалка для карточки 1</h2>
+        <p>Тут можно написать больше информации о первой карточке.</p>
+      </div>
+    </div>
+
+    <!-- Модалка 2 -->
+    <div
+      id="modal2"
+      class="modal hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center"
+    >
+      <div class="bg-white rounded-2xl p-6 max-w-md w-full relative shadow-xl">
+        <button
+          class="close absolute top-2 right-2 text-gray-600 hover:text-black text-xl"
+        >
+          ✖
+        </button>
+        <h2 class="text-xl font-bold mb-2">Модалка для карточки 2</h2>
+        <p>А здесь информация про вторую карточку.</p>
+      </div>
+    </div>
+  </body>
+</html>
